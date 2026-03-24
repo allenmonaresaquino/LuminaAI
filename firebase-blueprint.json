@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "EnhancedImage": {
+      "title": "Enhanced Image",
+      "description": "A record of an image enhanced by the AI (large data stored in IndexedDB)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "filter": { "type": "string", "enum": ["cinematic", "aesthetic", "retro", "ethereal"] },
+        "prompt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "filter", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/images/{imageId}": {
+      "schema": "EnhancedImage",
+      "description": "Collection of enhanced images"
+    }
+  }
+}

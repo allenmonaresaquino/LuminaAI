@@ -163,6 +163,15 @@ export default function App() {
     }
   };
 
+  const downloadImage = (url: string, name: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${name}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleLogin = async () => {
     try {
       await loginWithGoogle();

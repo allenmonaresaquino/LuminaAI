@@ -163,13 +163,19 @@ export default function App() {
     }
   };
 
-  const downloadImage = (url: string, name: string) => {
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${name}.png`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleLogin = async () => {
+    try {
+      await loginWithGoogle();
+    } catch (error: any) {
+      console.error('Login error:', error);
+      if (error.code === 'auth/popup-closed-by-user') {
+        toast.error('Sign-in popup was closed before completion.');
+      } else if (error.code === 'auth/unauthorized-domain') {
+        toast.error('This domain is not authorized for sign-in. Please add it to your Firebase Console.');
+      } else {
+        toast.error('Failed to sign in. Please try again.');
+      }
+    }
   };
 
   if (loading) {
@@ -215,7 +221,7 @@ export default function App() {
               </>
             ) : (
               <button 
-                onClick={loginWithGoogle}
+                onClick={handleLogin}
                 className="flex items-center gap-2 bg-white text-black px-6 py-2.5 rounded-full font-semibold hover:bg-gray-200 transition-all active:scale-95"
               >
                 <LogIn className="w-5 h-5" />
@@ -241,7 +247,7 @@ export default function App() {
                 Professional-grade AI enhancement. Transform your memories into cinematic masterpieces with a single click.
               </p>
               <button 
-                onClick={loginWithGoogle}
+                onClick={handleLogin}
                 className="bg-orange-500 text-black px-12 py-5 rounded-full text-xl font-bold hover:bg-orange-400 transition-all shadow-[0_0_40px_rgba(249,115,22,0.3)] active:scale-95"
               >
                 Get Started Now
